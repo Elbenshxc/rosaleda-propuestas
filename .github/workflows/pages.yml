@@ -24,7 +24,7 @@ jobs:
           cat release/site.zip.part-* > site.zip
           unzip -q site.zip -d site
           rm -rf site/propuesta-dos
-          cat release/current.zip.part-* > current.zip
+          cat release/revised.zip.part-* > current.zip
           unzip -q current.zip -d site
           python3 - <<'PY'
           from pathlib import Path
