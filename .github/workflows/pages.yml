@@ -23,15 +23,9 @@ jobs:
         run: |
           cat release/site.zip.part-* > site.zip
           unzip -q site.zip -d site
-      - name: Centrar Nuestra visión en Equipo
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          for page in Path("site/propuesta-dos").rglob("equipo/index.html"):
-              html = page.read_text()
-              style = '<style>.team-page .team-statement > div:not(.statement-image){text-align:center!important;margin-inline:auto!important;align-self:center!important}.team-page .team-statement p{text-align:center!important}</style>'
-              page.write_text(html.replace("</head>", style + "</head>"))
-          PY
+          rm -rf site/propuesta-dos
+          cat release/latest.zip.part-* > latest.zip
+          unzip -q latest.zip -d site
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
