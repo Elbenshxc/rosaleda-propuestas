@@ -26,6 +26,13 @@ jobs:
           rm -rf site/propuesta-dos
           cat release/current.zip.part-* > current.zip
           unzip -q current.zip -d site
+          python3 - <<'PY'
+          from pathlib import Path
+          for p in Path('site/propuesta-dos').rglob('*'):
+              if p.suffix in ('.html', '.css', '.js') and p.is_file():
+                  s = p.read_text().replace('"rosaleda-propuestas/propuesta-dos/assets/', '"/rosaleda-propuestas/propuesta-dos/assets/').replace("'rosaleda-propuestas/propuesta-dos/assets/", "'/rosaleda-propuestas/propuesta-dos/assets/")
+                  p.write_text(s)
+          PY
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
