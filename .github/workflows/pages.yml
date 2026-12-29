@@ -24,8 +24,8 @@ jobs:
           cat release/site.zip.part-* > site.zip
           unzip -q site.zip -d site
           rm -rf site/propuesta-dos
-          cat release/latest.zip.part-* > latest.zip
-          unzip -q latest.zip -d site
+          cat release/current.zip.part-* > current.zip
+          unzip -q current.zip -d site
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
