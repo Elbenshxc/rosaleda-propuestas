@@ -33,6 +33,8 @@ jobs:
                   s = p.read_text().replace('"rosaleda-propuestas/propuesta-dos/assets/', '"/rosaleda-propuestas/propuesta-dos/assets/').replace("'rosaleda-propuestas/propuesta-dos/assets/", "'/rosaleda-propuestas/propuesta-dos/assets/")
                   p.write_text(s)
           PY
+          unzip -oq release/sites-approved-overlay.zip -d site
+          sha256sum --check release/sites-approved.sha256
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
