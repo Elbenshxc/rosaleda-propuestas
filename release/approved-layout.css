@@ -348,8 +348,7 @@ body.rose-edition .home-chapter .project-invitation #invitation-title {
   body.rose-edition .home-chapter {
     --mobile-cover-width: 68vw;
     --mobile-cover-height: 35.79vw;
-    --mobile-cover-air-balance: clamp(32px, 7svh, 62px);
-    --mobile-cover-offset: max(28px, calc((100svh - var(--mobile-cover-height)) / 2 - 84px - var(--mobile-cover-air-balance)));
+    --mobile-cover-offset: max(28px, calc((100svh - var(--mobile-cover-height)) / 2 - 84px));
   }
   body.rose-edition .home-chapter > .photo-opening {
     width: var(--mobile-cover-width) !important;
@@ -364,7 +363,7 @@ body.rose-edition .home-chapter .project-invitation #invitation-title {
     margin-inline: auto !important;
   }
   body.rose-edition .home-chapter > .team-preview {
-    margin-top: max(clamp(200px, 56vw, 246px), calc(100lvh - 84px - var(--mobile-cover-height) - var(--mobile-cover-offset) - 32px)) !important;
+    margin-top: max(clamp(200px, 56vw, 246px), calc(100lvh - 84px - var(--mobile-cover-height) - var(--mobile-cover-offset) + 8px)) !important;
   }
 }
 @media (max-width: 680px) and (orientation: portrait) {
