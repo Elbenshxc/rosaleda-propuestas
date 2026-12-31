@@ -1,0 +1,536 @@
+/* Inicio: la fotografía y el texto comparten el mismo espacio. */
+body.rose-edition .home-chapter > .photo-opening {
+ display:block!important; position:relative!important; isolation:isolate;
+ width:min(1100px,90%)!important; margin:36px auto 0!important;
+ min-height:0!important; padding:0!important; overflow:hidden!important;
+}
+body.rose-edition .home-chapter .photo-opening .opening-slides {
+ position:relative!important; width:100%!important; aspect-ratio:1.9!important;
+ overflow:hidden!important; display:block!important;
+}
+body.rose-edition .home-chapter .photo-opening .opening-slides .slide-image {
+ position:absolute!important; inset:0!important; width:100%!important; height:100%!important;
+ object-fit:cover!important;
+}
+body.rose-edition .home-chapter .photo-opening .opening-copy {
+ position:absolute!important; inset:0!important; display:flex!important;
+ flex-direction:column!important; align-items:center!important; justify-content:center!important;
+ width:100%!important; height:100%!important; padding:0 5%!important;
+ margin:0!important; text-align:center!important; z-index:2!important;
+ pointer-events:none; transform:none!important;
+}
+body.rose-edition .home-chapter .photo-opening .opening-copy .opening-description {
+ margin:clamp(12px,3vw,30px) auto 0!important; text-align:center!important;
+}
+body.rose-edition .home-chapter .photo-opening .hero-controls {
+ position:absolute!important; bottom:16px!important; left:50%!important;
+ transform:translateX(-50%)!important; z-index:3!important; margin:0!important;
+}
+@media(max-width:680px) {
+ body.rose-edition .home-chapter .photo-opening .opening-slides {aspect-ratio:1.06!important}
+}
+
+/* Ajustes de la portada y del visor */
+body.rose-edition .home-chapter .team-preview .team-photo {
+ width:86%!important; margin-inline:auto!important; height:auto!important;
+}
+body.rose-edition .team-page .team-statement .statement-image {
+ width:90%!important; max-width:1200px!important; margin-inline:auto!important;
+}
+.photo-zoom.minimal-viewer .viewer-close {
+ width:32px!important; height:32px!important; padding:10px!important; opacity:.8;
+}
+.photo-zoom.minimal-viewer .viewer-close svg {width:12px!important;height:12px!important}
+.wedding-slide[data-position="previous"] {transform:translateX(calc(-105% - 12px)) scale(.9)!important}
+.wedding-slide[data-position="next"] {transform:translateX(calc(105% + 12px)) scale(.9)!important}
+
+/* Revisión de espaciado: más aire, sin cambiar la identidad de Rosaleda. */
+body.rose-edition .home-chapter > .team-preview {
+  margin: clamp(80px, 10vw, 160px) auto !important;
+  gap: clamp(36px, 6vw, 90px) !important;
+}
+body.rose-edition .home-chapter .team-preview .team-photo {
+  width: 80% !important;
+  max-height: 460px;
+}
+body.rose-edition .home-chapter .portfolio-preview .section-opening {
+  margin-bottom: clamp(48px, 6vw, 84px) !important;
+}
+body.rose-edition .home-chapter .portfolio-preview .project-grid--preview {
+  gap: clamp(88px, 10vw, 152px) !important;
+  margin-top: 0 !important;
+}
+body.rose-edition .home-chapter .portfolio-preview .project-grid--preview > .portfolio-story[data-project] {
+  gap: clamp(30px, 4vw, 56px) !important;
+  margin-block: 0 !important;
+}
+body.rose-edition .home-chapter .portfolio-preview .section-ending {
+  margin-top: clamp(44px, 6vw, 88px) !important;
+}
+body.rose-edition .home-chapter .portfolio-preview {
+  padding-bottom: clamp(48px, 6vw, 92px) !important;
+}
+
+/* Carruseles: foto central más contenida y separación real de las laterales. */
+body.rose-edition .wedding-carousel {
+  --carousel-inset: 18%;
+  --carousel-photo-width: 64%;
+  --carousel-side-offset: 16px;
+}
+body.rose-edition .wedding-slides {
+  height: clamp(280px, 41vw, 520px);
+}
+body.rose-edition .wedding-slide,
+body.rose-edition .wedding-slide[hidden] {
+  left: var(--carousel-inset);
+  width: var(--carousel-photo-width);
+}
+body.rose-edition .wedding-slide[data-position="previous"] {
+  transform: translateX(calc(-110% - var(--carousel-side-offset))) scale(.9) !important;
+}
+body.rose-edition .wedding-slide[data-position="next"] {
+  transform: translateX(calc(110% + var(--carousel-side-offset))) scale(.9) !important;
+}
+body.rose-edition .wedding-carousel .wedding-controls,
+body.rose-edition .portfolio-page .wedding-carousel .wedding-controls {
+  margin-top: clamp(24px, 3vw, 38px) !important;
+}
+
+/* El botón de ampliar permanece dentro de la foto central. */
+body.rose-edition .wedding-carousel .wedding-slides .carousel-expand,
+body.rose-edition .portfolio-page .wedding-carousel .wedding-slides .carousel-expand {
+  position: absolute !important;
+  right: calc(var(--carousel-inset) + 10px) !important;
+  bottom: 10px !important;
+  z-index: 10 !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: rgba(35,28,26,.68) !important;
+  color: #f3e3d2 !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+}
+body.rose-edition .wedding-carousel .carousel-expand svg {
+  width: 17px; height: 17px; fill: none; stroke: currentColor;
+  stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+}
+body.rose-edition .carousel-expand:focus-visible {
+  outline: 2px solid #f3e3d2 !important;
+  outline-offset: 2px;
+}
+
+/* Portafolio: espacio entre bodas, sin separar sus propios textos de la foto. */
+body.rose-edition .portfolio-page .portfolio-collection .project-grid {
+  gap: clamp(108px, 12vw, 180px) !important;
+}
+body.rose-edition .portfolio-page .portfolio-story .project-caption {
+  margin: 0 auto clamp(32px, 4vw, 56px) !important;
+}
+body.rose-edition .portfolio-page .portfolio-story .portfolio-more {
+  margin: clamp(12px, 2vw, 24px) auto 0 !important;
+}
+body.rose-edition .detail-carousel {
+  margin: clamp(48px, 6vw, 96px) auto !important;
+}
+
+/* Mosaicos de las fichas en inglés: misma dirección editorial, más espacio. */
+body.rose-edition .gallery-mosaic {
+  column-gap: clamp(26px, 3.6vw, 52px);
+  row-gap: clamp(48px, 6vw, 90px);
+  margin-bottom: clamp(72px, 7vw, 112px);
+}
+
+/* El equipo tiene aire alrededor de cada retrato y de la foto grupal. */
+body.rose-edition .team-page .equal-team {
+  width: min(82%, 420px) !important;
+  gap: clamp(64px, 7vw, 112px) !important;
+}
+body.rose-edition .team-page .team-statement {
+  gap: clamp(28px, 4vw, 60px) !important;
+  margin-block: clamp(72px, 8vw, 124px) !important;
+}
+body.rose-edition .team-page .team-statement .statement-image {
+  width: 84% !important;
+  max-width: 1080px !important;
+}
+body.rose-edition .team-page .team-statement > div:not(.statement-image) {
+  margin-block: 0 !important;
+}
+
+/* Visor compartido (también en los carruseles de cada boda). */
+dialog.photo-zoom.minimal-viewer {
+  width: min(96vw, 1400px); height: 94dvh; padding: 48px 12px 18px;
+  display: none; box-sizing: border-box;
+}
+dialog.photo-zoom.minimal-viewer[open] {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.photo-zoom.minimal-viewer img {
+  width: 100%; height: 0; flex: 1; min-height: 0; object-fit: contain;
+}
+.photo-zoom.minimal-viewer .viewer-close {
+  position: absolute; top: 5px; right: 7px;
+  width: 44px !important; height: 44px !important; padding: 16px !important;
+  display: grid; place-items: center; border: 0; background: transparent;
+  color: #f3e3d2; opacity: .8; box-sizing: border-box;
+}
+.photo-zoom.minimal-viewer .viewer-close svg {
+  width: 12px !important; height: 12px !important; fill: none;
+  stroke: currentColor; stroke-width: 1.4; stroke-linecap: round;
+}
+.minimal-viewer .viewer-dots {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; margin: 12px 0 0;
+}
+.photo-zoom.minimal-viewer .viewer-dots button {
+  position: relative; width: 18px; height: 24px; padding: 0; border: 0;
+  background: transparent; color: #f3e3d2;
+}
+.viewer-dots button::after {
+  content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .4;
+}
+.viewer-dots button[aria-current="true"]::after { opacity: 1; }
+
+@media (max-width: 760px) {
+  body.rose-edition .home-chapter > .team-preview {
+    margin-block: 76px !important; gap: 32px !important;
+  }
+  body.rose-edition .home-chapter .team-preview .team-photo { width: 84% !important; }
+}
+@media (max-width: 680px) {
+  body.rose-edition .wedding-carousel {
+    --carousel-inset: 19%;
+    --carousel-photo-width: 62%;
+    --carousel-side-offset: 12px;
+  }
+  body.rose-edition .wedding-slides {
+    height: clamp(240px, 71vw, 430px);
+  }
+  body.rose-edition .home-chapter .portfolio-preview .project-grid--preview {
+    gap: 88px !important;
+  }
+  body.rose-edition .portfolio-page .portfolio-collection .project-grid {
+    gap: 96px !important;
+  }
+  body.rose-edition .gallery-mosaic {
+    column-gap: 22px; row-gap: 38px;
+  }
+  body.rose-edition .team-page .equal-team { gap: 64px !important; }
+}
+
+/* Revisión Rosaleda: separación de portada, visión y primer proyecto. */
+body.rose-edition .home-chapter > .team-preview {
+  margin-top: clamp(152px, 16vw, 244px) !important;
+}
+body.rose-edition .team-page .team-statement {
+  gap: clamp(20px, 2.5vw, 32px) !important;
+}
+body.rose-edition .team-page .team-statement .statement-image {
+  padding-bottom: 0 !important;
+}
+body.rose-edition .team-page .team-statement > div:not(.statement-image) {
+  padding-top: 0 !important;
+  padding-inline: clamp(18px, 3vw, 42px) !important;
+}
+body.rose-edition .portfolio-page .portfolio-introduction {
+  padding-bottom: clamp(76px, 8vw, 120px) !important;
+}
+body.rose-edition .rose-footer .social-connections a[href*="wa.me"] svg {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (max-width: 760px) {
+  body.rose-edition .home-chapter > .team-preview {
+    margin-top: 132px !important;
+  }
+  body.rose-edition .team-page .team-statement { gap: 24px !important; }
+  body.rose-edition .portfolio-page .portfolio-introduction { padding-bottom: 64px !important; }
+}
+
+/* Afinar títulos e icono de contacto sin cambiar composición ni enlaces. */
+body.rose-edition .portfolio-page .portfolio-introduction #portfolio-title {
+  font-size: clamp(1.125rem, 1.45vw, 1.375rem) !important;
+  line-height: 1.25 !important;
+}
+body.rose-edition .rose-contact-page #contact-title {
+  font-size: clamp(1.2rem, 1.6vw, 1.5rem) !important;
+  line-height: 1.25 !important;
+}
+body.rose-edition .rose-footer .social-connections a[href*="wa.me"] .social-circle {
+  display: grid !important;
+  place-items: center !important;
+}
+body.rose-edition .rose-footer .social-connections a[href*="wa.me"] svg.whatsapp-mark {
+  display: block !important;
+  width: 19px !important;
+  height: 19px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  fill: currentColor !important;
+  stroke: none !important;
+  opacity: 1 !important;
+}
+body.rose-edition .rose-footer .social-connections a[href*="wa.me"] svg.whatsapp-mark path {
+  fill: currentColor !important;
+  stroke: none !important;
+}
+
+/* Visor: la X queda sola; el foco de teclado se distingue en la propia X. */
+body.rose-edition dialog.photo-zoom.minimal-viewer button.viewer-close,
+body.rose-edition dialog.photo-zoom.minimal-viewer button.viewer-close:is(:focus,:focus-visible,:hover,:active) {
+  outline: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+body.rose-edition dialog.photo-zoom.minimal-viewer button.viewer-close:focus-visible {
+  opacity: 1 !important;
+}
+body.rose-edition dialog.photo-zoom.minimal-viewer button.viewer-close:focus-visible svg {
+  stroke-width: 2.2 !important;
+  filter: drop-shadow(0 0 2px currentColor);
+}
+
+/* Solo el título editorial de Portafolio en Inicio, ligeramente más discreto. */
+body.rose-edition .home-chapter .portfolio-preview #portfolio-preview-title {
+  font-size: clamp(1.125rem, 1.45vw, 1.5rem) !important;
+  line-height: 1.25 !important;
+}
+
+/* Solo reducir el título de invitación en Inicio. */
+body.rose-edition .home-chapter .project-invitation #invitation-title {
+  font-size: clamp(1.0625rem, 1.3vw, 1.25rem) !important;
+}
+
+/* Revisión móvil: ritmo editorial más amplio, sin afectar escritorio. */
+@media (max-width: 760px) {
+  body.rose-edition .home-chapter > .team-preview {
+    margin-top: clamp(200px, 56vw, 246px) !important;
+    margin-bottom: 136px !important;
+    gap: 44px !important;
+  }
+  body.rose-edition .home-chapter .portfolio-preview .section-opening {
+    margin-bottom: 68px !important;
+  }
+  body.rose-edition .home-chapter .portfolio-preview .project-grid--preview {
+    gap: 144px !important;
+  }
+  body.rose-edition .home-chapter .portfolio-preview .project-grid--preview > .portfolio-story[data-project] {
+    gap: 56px !important;
+  }
+  body.rose-edition .home-chapter .portfolio-preview .section-ending {
+    margin-top: 80px !important;
+  }
+  body.rose-edition .home-chapter .portfolio-preview {
+    padding-bottom: 106px !important;
+  }
+  body.rose-edition .portfolio-page .portfolio-introduction {
+    padding-bottom: 88px !important;
+  }
+  body.rose-edition .portfolio-page .portfolio-collection .project-grid {
+    gap: 200px !important;
+  }
+  body.rose-edition .team-page .equal-team {
+    gap: 200px !important;
+  }
+  body.rose-edition .team-page .team-statement {
+    margin-top: 176px !important;
+  }
+}
+
+/* Inicio móvil: portada centrada en la primera pantalla, sin anticipar el equipo. */
+@media (max-width: 760px) and (orientation: portrait) {
+  body.rose-edition .home-chapter {
+    --mobile-cover-width: 68vw;
+    --mobile-cover-height: 35.79vw;
+    --mobile-cover-air-balance: clamp(32px, 7svh, 62px);
+    --mobile-cover-offset: max(28px, calc((100svh - var(--mobile-cover-height)) / 2 - 84px - var(--mobile-cover-air-balance)));
+  }
+  body.rose-edition .home-chapter > .photo-opening {
+    width: var(--mobile-cover-width) !important;
+    margin-top: var(--mobile-cover-offset) !important;
+  }
+  body.rose-edition .home-chapter .photo-opening .opening-slides {
+    height: var(--mobile-cover-height) !important;
+    min-height: 0 !important;
+  }
+  body.rose-edition .home-chapter .team-preview .team-photo {
+    width: 64vw !important;
+    margin-inline: auto !important;
+  }
+  body.rose-edition .home-chapter > .team-preview {
+    margin-top: max(clamp(200px, 56vw, 246px), calc(100lvh - 84px - var(--mobile-cover-height) - var(--mobile-cover-offset) - 32px)) !important;
+  }
+}
+@media (max-width: 680px) and (orientation: portrait) {
+  body.rose-edition .home-chapter { --mobile-cover-height: 64.15vw; }
+}
+
+
+/* Fotografía móvil: márgenes editoriales generosos, manteniendo legibles los retratos
+   y la composición de los carruseles. El visor abierto conserva su tamaño original. */
+@media (max-width: 760px) and (orientation: portrait) {
+  body.rose-edition .team-page .equal-member > img {
+    width: min(100%, 64vw) !important;
+    margin-inline: auto !important;
+  }
+  body.rose-edition .team-page .team-statement .statement-image {
+    width: min(100%, 62vw) !important;
+    padding-inline: 0 !important;
+  }
+  body.rose-edition .profile-page .profile-detail .profile-photo {
+    width: min(100%, 64vw) !important;
+    margin-inline: auto !important;
+  }
+  body.rose-edition .wedding-carousel .wedding-slides {
+    width: min(100%, 76vw) !important;
+    margin-inline: auto !important;
+    height: clamp(246px, 36.08vw, 458px) !important;
+  }
+  body.rose-edition .project-gallery .gallery-mosaic {
+    width: min(88%, 76vw);
+    margin-inline: auto;
+  }
+}
+@media (max-width: 680px) and (orientation: portrait) {
+  body.rose-edition .wedding-carousel .wedding-slides {
+    height: clamp(222px, 64vw, 390px) !important;
+  }
+}
+
+
+/* Un único eje editorial: fotos y textos centrados, con márgenes constantes.
+   Se conserva el formato propio de cada carrusel y el visor a pantalla completa. */
+@media (max-width: 760px) and (orientation: portrait) {
+  body.rose-edition .wedding-carousel {
+    --carousel-inset: 16%;
+    --carousel-photo-width: 68%;
+    --carousel-side-offset: 5px;
+  }
+  body.rose-edition .wedding-slide[data-position="previous"] {
+    transform: translateX(calc(-100% - var(--carousel-side-offset))) scale(.9) !important;
+  }
+  body.rose-edition .wedding-slide[data-position="next"] {
+    transform: translateX(calc(100% + var(--carousel-side-offset))) scale(.9) !important;
+  }
+  body.rose-edition .home-chapter .team-preview-copy,
+  body.rose-edition .team-page .equal-member-copy,
+  body.rose-edition .home-chapter .portfolio-preview .project-caption,
+  body.rose-edition .portfolio-page .portfolio-story .project-caption {
+    width: min(100%, 80vw) !important;
+    margin-inline: auto !important;
+    text-align: center !important;
+  }
+  body.rose-edition .home-chapter > .team-preview > .team-preview-copy {
+    max-width: 80vw !important;
+  }
+  body.rose-edition .profile-page .profile-detail .member-copy {
+    width: min(100%, 80vw) !important;
+    margin-inline: auto !important;
+    text-align: center !important;
+  }
+  body.rose-edition .profile-page .profile-detail .member-note {
+    text-align: center !important;
+  }
+  body.rose-edition .home-chapter .team-preview {
+    gap: 38px !important;
+  }
+}
+@media (min-width: 761px) {
+  body.rose-edition .home-chapter {
+    --editorial-cover-width: min(960px, 76vw);
+    --editorial-cover-height: min(480px, 38vw, 64svh);
+    --editorial-cover-offset: max(32px, calc((100svh - var(--editorial-cover-height)) / 2 - 100px));
+  }
+  body.rose-edition .home-chapter > .photo-opening {
+    width: var(--editorial-cover-width) !important;
+    margin-top: var(--editorial-cover-offset) !important;
+  }
+  body.rose-edition .home-chapter .photo-opening .opening-slides {
+    height: var(--editorial-cover-height) !important;
+    min-height: 0 !important;
+  }
+  body.rose-edition .home-chapter > .team-preview {
+    margin-top: max(clamp(152px, 16vw, 244px), calc(100lvh - 100px - var(--editorial-cover-height) - var(--editorial-cover-offset) + 32px)) !important;
+  }
+  body.rose-edition .home-chapter .team-preview .team-photo {
+    width: 70% !important;
+    margin-inline: auto !important;
+    max-height: 410px;
+  }
+  body.rose-edition .team-page .equal-member > img {
+    width: 88% !important;
+    margin-inline: auto !important;
+  }
+  body.rose-edition .team-page .team-statement .statement-image {
+    width: 74% !important;
+  }
+  body.rose-edition .profile-page .profile-detail .profile-photo {
+    width: 88% !important;
+    margin-inline: auto !important;
+  }
+  body.rose-edition .wedding-carousel .wedding-slides {
+    width: 88% !important;
+    height: clamp(246px, 36.08vw, 458px) !important;
+    margin-inline: auto !important;
+  }
+  body.rose-edition .project-gallery .gallery-mosaic {
+    width: 88%;
+    margin-inline: auto;
+  }
+}
+
+/* Más aire entre textos en móvil, sin modificar tipografías ni tamaños de fotos. */
+@media (max-width: 760px) {
+  body.rose-edition .home-chapter .team-preview-copy > .team-kicker {
+    margin-bottom: 22px !important;
+  }
+  body.rose-edition .home-chapter .team-preview-copy > .display-title {
+    margin-bottom: 20px !important;
+  }
+  body.rose-edition .home-chapter .team-preview-copy > p:not(.team-kicker) {
+    margin-bottom: 22px !important;
+  }
+  body.rose-edition .home-chapter .portfolio-preview .section-opening {
+    margin-bottom: 96px !important;
+  }
+  body.rose-edition .home-chapter .portfolio-preview .portfolio-story > .project-caption {
+    row-gap: 8px !important;
+  }
+  body.rose-edition .home-chapter .project-invitation > .eyebrow {
+    margin-bottom: 20px !important;
+  }
+  body.rose-edition .home-chapter .project-invitation > p:not(.eyebrow) {
+    margin-top: 24px !important;
+  }
+  body.rose-edition .team-page .equal-member-copy > h2 {
+    margin-bottom: 16px !important;
+  }
+  body.rose-edition .team-page .equal-member-copy > .team-role {
+    margin-bottom: 22px !important;
+  }
+  body.rose-edition .team-page .team-statement .team-statement-label {
+    margin-bottom: 19px !important;
+  }
+  body.rose-edition .profile-page .profile-detail .member-copy > .eyebrow {
+    margin-bottom: 22px !important;
+  }
+  body.rose-edition .profile-page .profile-detail .member-copy > .member-role {
+    margin-top: 18px !important;
+    margin-bottom: 30px !important;
+  }
+  body.rose-edition .portfolio-page .portfolio-introduction > .display-title {
+    margin-bottom: 36px !important;
+  }
+  body.rose-edition .portfolio-page .portfolio-story .project-caption > .project-name {
+    margin-bottom: 18px !important;
+  }
+  body.rose-edition .project-gallery .gallery-heading > .gallery-rule {
+    margin-block: 33px !important;
+  }
+}

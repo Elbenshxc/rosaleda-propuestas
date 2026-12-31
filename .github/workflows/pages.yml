@@ -34,6 +34,7 @@ jobs:
                   p.write_text(s)
           PY
           unzip -oq release/sites-approved-overlay.zip -d site
+          cp release/approved-layout.css site/propuesta-dos/approved-layout.css
           sha256sum --check release/sites-approved.sha256
       - uses: actions/upload-pages-artifact@v4
         with:
