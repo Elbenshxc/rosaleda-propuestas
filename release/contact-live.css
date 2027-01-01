@@ -1,0 +1,6 @@
+/* Display the existing confirmation instead of the form only after the
+   backend confirms a successful database insert. No normal-state layout changes. */
+body.rose-edition #quote-form[hidden],
+body.rose-edition #quote-success[hidden] {
+  display: none !important;
+}

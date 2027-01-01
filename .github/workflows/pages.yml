@@ -51,6 +51,10 @@ jobs:
           python3 release/add-portfolio-live.py site/propuesta-dos
           node --check site/propuesta-dos/portfolio-live.js
           python3 release/test-portfolio-live.py site/propuesta-dos
+          cp release/contact-live.{js,css} site/propuesta-dos/
+          python3 release/add-contact-live.py site/propuesta-dos
+          node --check site/propuesta-dos/contact-live.js
+          python3 release/test-contact-live.py site/propuesta-dos
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
