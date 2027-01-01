@@ -1,4 +1,4 @@
-"""Add the production administration link after verifying the approved release."""
+"""Add production administration access to the approved release."""
 from pathlib import Path
 import re
 import sys
@@ -6,6 +6,13 @@ import sys
 ROOT = Path(sys.argv[1])
 ADMIN_URL = "https://rosaleda-panel.krevoaguascalientes.workers.dev/"
 FOOTER = re.compile(r'(<div class="footer-bottom">.*?)(</nav>\s*</div>)', re.S)
+HEADER = re.compile(r'<header\b.*?</header>', re.S)
+LANGUAGE_PICKER = '<div class="language-switch language-dropdown" data-language-picker>'
+STYLESHEET = '<link rel="stylesheet" href="/rosaleda-propuestas/propuesta-dos/admin-access.css">'
+PROFILE_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" '
+                'fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">'
+                '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="9" r="3"/>'
+                '<path d="M5.7 19c.7-3.2 3-5 6.3-5s5.6 1.8 6.3 5"/></svg>')
 LANG = re.compile(r'<html\b[^>]*\blang="([^"]+)"', re.I)
 LABELS = {
     "es": ("Información legal", "Información y acceso", "Acceso administrativo"),
@@ -42,10 +49,26 @@ for path in sorted(ROOT.rglob("*.html")):
     edited = source[:match.start()] + footer + match.group(2) + source[match.end():]
     if edited.count(f'href="{ADMIN_URL}" class="admin-access"') != 1:
         raise RuntimeError(f"Expected exactly one administrative link in {path}")
+    header = HEADER.search(edited)
+    if header and LANGUAGE_PICKER in header.group(0):
+        header_html = header.group(0)
+        if 'class="header-admin-link"' not in header_html:
+            admin = (f'<a class="header-admin-link" href="{ADMIN_URL}" '
+                     f'aria-label="{link_label}" title="{link_label}">{PROFILE_ICON}</a>')
+            header_html = header_html.replace(LANGUAGE_PICKER, admin + LANGUAGE_PICKER, 1)
+        edited = edited[:header.start()] + header_html + edited[header.end():]
+    elif path in expected:
+        raise RuntimeError(f"Missing header language picker in {path}")
+    if path in expected and edited.count('class="header-admin-link"') != 1:
+        raise RuntimeError(f"Expected exactly one header administrative link in {path}")
+    if STYLESHEET not in edited:
+        if '</head>' not in edited:
+            raise RuntimeError(f"Missing head in {path}")
+        edited = edited.replace('</head>', STYLESHEET + '</head>', 1)
     path.write_text(edited, encoding="utf-8")
     updated.add(path)
 
 missing = expected - updated
 if missing:
     raise RuntimeError(f"Missing approved routes: {sorted(map(str, missing))}")
-print(f"Verified administrative access on {len(updated)} Spanish and English pages.")
+print(f"Verified header and footer administrative access on {len(updated)} Spanish and English pages.")

@@ -1,0 +1,54 @@
+/* Apply only to the account control and the language dropdown. */
+body.rose-edition .language-options,
+body.rose-edition .language-options .language-label,
+body.rose-edition .language-options a,
+body.rose-edition .language-options .language-check,
+body.rose-edition .language-options .language-check::after {
+  color: #6e443b !important;
+}
+body.rose-edition .language-options .language-label {
+  border-bottom-color: rgba(110, 68, 59, .25);
+}
+body.rose-edition .language-options a:is(:hover, :focus-visible) {
+  background: rgba(110, 68, 59, .08);
+}
+body.rose-edition .header-actions .header-admin-link {
+  display: inline-flex;
+  flex: 0 0 40px;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+body.rose-edition .header-admin-link svg {
+  display: block;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+}
+body.rose-edition .header-admin-link:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+@media (max-width: 1120px) {
+  body.rose-edition .header-actions { gap: 5px; }
+}
+@media (max-width: 680px) {
+  body.rose-edition .header-actions { gap: 3px; }
+  body.rose-edition .header-actions .header-admin-link {
+    flex-basis: 28px;
+    width: 28px;
+  }
+  body.rose-edition .header-admin-link svg {
+    width: 21px;
+    height: 21px;
+  }
+}
+@media (max-width: 360px) {
+  body.rose-edition .editorial-header { padding-inline: 12px; gap: 6px; }
+  body.rose-edition .header-actions .language-toggle { gap: 3px; }
+  body.rose-edition .header-actions .language-current-flag { display: none; }
+}
