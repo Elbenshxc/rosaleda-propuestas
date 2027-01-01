@@ -38,6 +38,7 @@ jobs:
           cp release/approved-home-es.html site/propuesta-dos/index.html
           cp release/approved-home-en.html site/propuesta-dos/en/index.html
           sha256sum --check release/sites-approved.sha256
+          python3 release/add-admin-access.py site/propuesta-dos
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
