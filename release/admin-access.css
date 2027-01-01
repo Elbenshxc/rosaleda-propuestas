@@ -53,3 +53,11 @@ body.rose-edition .header-admin-link:focus-visible {
   body.rose-edition .header-actions .language-toggle { gap: 3px; }
   body.rose-edition .header-actions .language-current-flag { display: none; }
 }
+
+/* Center only the team-page group photo. Preserve total lateral padding and
+   the approved image size; the portrait-mobile layout is already symmetric. */
+@media (min-width: 761px), (min-width: 681px) and (orientation: landscape) {
+  body.rose-edition .team-page .team-statement .statement-image {
+    padding-inline: calc(4% + clamp(1.4rem, 4vw, 3.5rem)) !important;
+  }
+}
