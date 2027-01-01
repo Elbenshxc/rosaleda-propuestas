@@ -17,16 +17,43 @@ data={'revision':2,'content':{'es':{'title':'Equipo actualizado'},'en':{'title':
 def fixture(page,lang,payload,assertions):
     html=page.read_text()
     main=re.search(r'<main\b[^>]*>.*?</main>',html,flags=re.S).group(0)
-    mock='window.fetch=async()=>({ok:true,json:async()=>'+json.dumps(payload,ensure_ascii=False)+'});'
+    mock='window.fetch=async()=>({ok:true,json:async()=>('+json.dumps(payload,ensure_ascii=False)+')});'
     check='''const before=document.querySelector('main').innerHTML;const check=(v,m)=>{if(!v)throw Error(m);};'''
     after='''setTimeout(()=>{try{'''+assertions+'''document.body.dataset.test='pass';}catch(e){document.body.dataset.test='fail';document.body.dataset.error=e.message;}},20);'''
     return '<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; img-src \'none\'"></head><body>'+main+'<script>'+mock+check+source+after+'</script></body></html>'
+cases={}
 def run(folder,name,html):
-    p=folder/(name+'.html');p.write_text(html)
-    result=subprocess.run([chrome,'--headless','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--disable-background-networking','--virtual-time-budget=2000','--dump-dom',p.as_uri()],capture_output=True,text=True,timeout=30)
-    if 'data-test="pass"' not in result.stdout:
-        raise RuntimeError(name+' failed: '+re.search(r'<body[^>]*>',result.stdout).group(0) if '<body' in result.stdout else name+' failed: '+result.stderr[-1000:])
-    print('PASS',name)
+    cases[name]=html
+def run_all(folder):
+    # The test frames are local, contain no live credentials, and mock all requests.
+    encoded=json.dumps(cases,ensure_ascii=False).replace('<','\\u003c')
+    harness="""<!doctype html><html><head><meta charset="utf-8"></head><body><script>
+    const cases=CASES; const results={};
+    for(const [name,html] of Object.entries(cases)){
+      const frame=document.createElement('iframe');frame.name=name;
+      frame.srcdoc=html;frame.width=name.startsWith('es')?390:1440;frame.height=844;
+      document.body.append(frame);
+    }
+    const interval=setInterval(()=>{
+      for(const frame of document.querySelectorAll('iframe')){
+        let status=frame.contentDocument?.body?.dataset;
+        if(status?.test)results[frame.name]={status:status.test,message:status.error||''};
+      }
+      if(Object.keys(results).length===Object.keys(cases).length){
+        const out=document.createElement('pre');out.id='results';
+        out.textContent=JSON.stringify(results);document.body.append(out);clearInterval(interval);
+      }
+    },30);</script></body></html>""".replace('CASES',encoded)
+    p=folder/'harness.html';p.write_text(harness)
+    result=subprocess.run([chrome,'--headless','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--disable-background-networking','--no-first-run','--virtual-time-budget=6000','--dump-dom',p.as_uri()],capture_output=True,text=True,timeout=45)
+    m=re.search(r'<pre id="results">([^<]+)</pre>',result.stdout)
+    if not m:
+        raise RuntimeError('Browser test produced no results: '+result.stderr[-1200:])
+    results=json.loads(m.group(1))
+    for name,out in results.items():
+        if out['status']!='pass':raise RuntimeError(name+' failed: '+out['message'])
+        print('PASS',name)
+    assert len(results)==len(cases)
 with tempfile.TemporaryDirectory() as tmp:
     folder=Path(tmp)
     for lang,base in [('es',site/'equipo'),('en',site/'en/equipo')]:
@@ -40,3 +67,5 @@ with tempfile.TemporaryDirectory() as tmp:
         run(folder,lang+'-hidden',fixture(listing,lang,empty,'''check(!document.querySelector('.equal-team')&&!document.querySelector('.team-statement'),'empty list and hidden vision removed');'''))
         profile=base/'mayra/index.html'
         run(folder,lang+'-profile',fixture(profile,lang,data,'''check(document.querySelector('.member-name').textContent==='''+json.dumps('Mayra actualizada' if lang=='es' else 'Updated Mayra')+''','profile updated');check(document.querySelector('.profile-photo').src==='''+json.dumps(new_image)+''','profile photo updated');'''))
+
+    run_all(folder)
