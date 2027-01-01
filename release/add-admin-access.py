@@ -52,10 +52,13 @@ for path in sorted(ROOT.rglob("*.html")):
     header = HEADER.search(edited)
     if header and LANGUAGE_PICKER in header.group(0):
         header_html = header.group(0)
-        if 'class="header-admin-link"' not in header_html:
-            admin = (f'<a class="header-admin-link" href="{ADMIN_URL}" '
-                     f'aria-label="{link_label}" title="{link_label}">{PROFILE_ICON}</a>')
-            header_html = header_html.replace(LANGUAGE_PICKER, admin + LANGUAGE_PICKER, 1)
+        admin = (f'<a class="header-admin-link" href="{ADMIN_URL}" '
+                 f'aria-label="{link_label}" title="{link_label}">{PROFILE_ICON}</a>')
+        header_html = re.sub(r'<a class="header-admin-link"[^>]*>.*?</a>', '', header_html, count=1, flags=re.S)
+        picker = re.search(re.escape(LANGUAGE_PICKER) + r'.*?</nav>\s*</div>', header_html, re.S)
+        if not picker:
+            raise RuntimeError(f"Missing language picker ending in {path}")
+        header_html = header_html[:picker.end()] + admin + header_html[picker.end():]
         edited = edited[:header.start()] + header_html + edited[header.end():]
     elif path in expected:
         raise RuntimeError(f"Missing header language picker in {path}")
