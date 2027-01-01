@@ -1,0 +1,4 @@
+/* Only newly published media and the single-project state use these rules. */
+body.rose-edition .opening-slides video.slide-image {pointer-events:none}
+body.rose-edition .hero-controls [hidden] {display:none!important}
+body.rose-edition .home-chapter .portfolio-preview .project-grid--preview.home-single-project {grid-template-columns:minmax(0,1fr)!important}

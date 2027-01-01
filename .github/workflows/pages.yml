@@ -40,9 +40,13 @@ jobs:
           sha256sum --check release/sites-approved.sha256
           cp release/admin-access.css site/propuesta-dos/admin-access.css
           python3 release/add-admin-access.py site/propuesta-dos
+          cp release/home-live.{js,css} site/propuesta-dos/
+          python3 release/add-home-live.py site/propuesta-dos
+          node --check site/propuesta-dos/home-live.js
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
       - name: Publicar GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
