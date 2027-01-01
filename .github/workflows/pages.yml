@@ -59,7 +59,6 @@ jobs:
           python3 release/add-settings-live.py site/propuesta-dos
           node --check site/propuesta-dos/settings-live.js
           python3 release/test-settings-live.py site/propuesta-dos
-          python3 release/production-root.py site/propuesta-dos production
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site

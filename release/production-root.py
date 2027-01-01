@@ -21,8 +21,20 @@ for p in dst.rglob('*'):
         s=s.replace(prefix,'/').replace(r'\/rosaleda-propuestas\/propuesta-dos\/',r'\/')
         p.write_text(s)
 # Do not ship design-only identity screens as part of the client's public site.
-for location in (dst/'identidad',dst/'en'/'identidad'):
-    if location.exists(): shutil.rmtree(location)
+approved = (
+    'index.html','equipo/index.html','portafolio/index.html','contacto/index.html',
+    'preguntas-frecuentes/index.html','privacidad/index.html',
+    'terminos-y-condiciones/index.html','terminos-de-servicio/index.html',
+    'equipo/adri/index.html','equipo/aldo-adame/index.html','equipo/arantxa/index.html','equipo/mayra/index.html',
+    'portafolio/carpa-en-olivo/index.html','portafolio/entre-arboles/index.html',
+    'portafolio/flores-de-jardin/index.html','portafolio/velas-y-tonos-vino/index.html',
+)
+expected = {dst / prefix / route for prefix in ('','en') for route in approved}
+for p in sorted(dst.rglob('*.html')):
+    if p not in expected:
+        print('Excluding internal/unapproved page:',p.relative_to(dst))
+        p.unlink()
+assert all(p.is_file() for p in expected), sorted(str(p) for p in expected if not p.is_file())
 # All approved routes should continue to resolve from the new root.
 class Check(HTMLParser):
     def __init__(self,p): super().__init__(); self.p=p; self.bad=[]
@@ -35,7 +47,7 @@ class Check(HTMLParser):
             if u.netloc or u.path.startswith('/'): target=dst/unquote(u.path.lstrip('/'))
             else: target=self.p.parent/unquote(u.path)
             if not target.is_file() and not (target/'index.html').is_file():self.bad.append((key,val))
-pages=list(dst.rglob('index.html'))
+pages=sorted(expected)
 assert len(pages)==32,len(pages)
 errors=[]
 for p in pages:
