@@ -4,7 +4,7 @@ import sys
 root=Path(sys.argv[1])
 css='<link rel="stylesheet" href="/rosaleda-propuestas/propuesta-dos/settings-live.css?v=1">'
 script='<script defer src="/rosaleda-propuestas/propuesta-dos/settings-live.js?v=1"></script>'
-pages=list(root.rglob('index.html'))
+pages=[p for p in root.rglob('index.html') if 'class="social-connections"' in p.read_text()]
 assert len(pages)==32, f'Unexpected approved page count: {len(pages)}'
 for p in pages:
     s=p.read_text()
