@@ -1,0 +1,3 @@
+.rose-footer .social-band[hidden],
+.rose-footer .social-connections a[hidden],
+.faq-page .faq-questions[hidden] { display: none !important; }

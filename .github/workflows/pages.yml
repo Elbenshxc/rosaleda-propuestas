@@ -55,6 +55,10 @@ jobs:
           python3 release/add-contact-live.py site/propuesta-dos
           node --check site/propuesta-dos/contact-live.js
           python3 release/test-contact-live.py site/propuesta-dos
+          cp release/settings-live.{js,css} site/propuesta-dos/
+          python3 release/add-settings-live.py site/propuesta-dos
+          node --check site/propuesta-dos/settings-live.js
+          python3 release/test-settings-live.py site/propuesta-dos
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
