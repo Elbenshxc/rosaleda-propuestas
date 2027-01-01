@@ -67,7 +67,8 @@
     const cards=new Map([...grid.querySelectorAll(':scope > .portfolio-story')].map(el=>[el.dataset.project,el]));
     const items=content.portfolio.items;
     for(const item of items){const card=cards.get(item.id);if(!card)continue;const t=item[lang]||{};write(card,'.project-name',t.name);write(card,'.project-description',t.description);
-      if(typeof t.name==='string')card.querySelector('.story-link')?.setAttribute('aria-label',(en?'View ':'Ver ')+t.name);
+      if(typeof t.name==='string'){card.querySelector('.project-name')?.setAttribute('data-home-override','');card.querySelector('.story-link')?.setAttribute('aria-label',(en?'View ':'Ver ')+t.name);}
+      if(typeof t.description==='string')card.querySelector('.project-description')?.setAttribute('data-home-override','');
       grid.append(card);cards.delete(item.id);}
     for(const card of cards.values())card.remove();
     if(items.length===0)grid.remove();
@@ -87,6 +88,6 @@
    main.dataset.publishedRevision=String(data.revision);
   }catch{/* A temporary API failure must never replace the approved static website. */}
  }
- connect();
+ window.rosaledaHomeReady=connect();
  addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 })();

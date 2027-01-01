@@ -1,0 +1,15 @@
+/* Only new, published videos need extra layout; photographs keep their
+   approved proportions, margins and carousel styles. */
+body.rose-edition .wedding-carousel[data-live-portfolio] .wedding-slide video {
+  display: block; width: 100%; height: 100%; object-fit: contain;
+  background: #211b18;
+}
+body.rose-edition .wedding-carousel[data-live-portfolio] .wedding-slide:not([data-position="center"]) video {
+  pointer-events: none; opacity: .7;
+}
+body.rose-edition .wedding-carousel[data-live-portfolio] .wedding-slides .carousel-expand[hidden] {
+  display: none !important;
+}
+body.rose-edition .wedding-carousel[data-live-portfolio] .wedding-slide[data-position="center"] video {
+  pointer-events: auto;
+}
