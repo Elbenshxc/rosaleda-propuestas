@@ -43,6 +43,10 @@ jobs:
           cp release/home-live.{js,css} site/propuesta-dos/
           python3 release/add-home-live.py site/propuesta-dos
           node --check site/propuesta-dos/home-live.js
+          cp release/team-live.js site/propuesta-dos/
+          python3 release/add-team-live.py site/propuesta-dos
+          node --check site/propuesta-dos/team-live.js
+          python3 release/test-team-live.py site/propuesta-dos
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
