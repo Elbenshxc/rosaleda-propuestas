@@ -34,11 +34,30 @@ body.rose-edition .header-admin-link:focus-visible {
   outline-offset: 2px;
   border-radius: 50%;
 }
+/* Keep the language control at the far right, visually lighter than the
+   account icon. Retain the existing 44px-tall touch target. */
+body.rose-edition .header-actions .language-toggle {
+  gap: 6px;
+  font-size: .75rem;
+}
+body.rose-edition .header-actions .language-code {
+  font-size: .75rem;
+}
+body.rose-edition .header-actions .language-current-flag {
+  font-size: 1.1rem;
+}
+body.rose-edition .header-actions .language-toggle svg {
+  width: 9px;
+  height: 7px;
+}
 @media (max-width: 1120px) {
   body.rose-edition .header-actions { gap: 5px; }
 }
 @media (max-width: 680px) {
   body.rose-edition .header-actions { gap: 3px; }
+  body.rose-edition .header-actions .language-toggle { gap: 4px; }
+  body.rose-edition .header-actions .language-current-flag { font-size: 1rem; }
+  body.rose-edition .header-actions .language-toggle svg { width: 8px; }
   body.rose-edition .header-actions .header-admin-link {
     flex-basis: 28px;
     width: 28px;
@@ -61,3 +80,4 @@ body.rose-edition .header-admin-link:focus-visible {
     padding-inline: calc(4% + clamp(1.4rem, 4vw, 3.5rem)) !important;
   }
 }
+
