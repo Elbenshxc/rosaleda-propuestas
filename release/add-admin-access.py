@@ -8,7 +8,7 @@ ADMIN_URL = "https://rosaleda-panel.krevoaguascalientes.workers.dev/"
 FOOTER = re.compile(r'(<div class="footer-bottom">.*?)(</nav>\s*</div>)', re.S)
 HEADER = re.compile(r'<header\b.*?</header>', re.S)
 LANGUAGE_PICKER = '<div class="language-switch language-dropdown" data-language-picker>'
-STYLESHEET = '<link rel="stylesheet" href="/rosaleda-propuestas/propuesta-dos/admin-access.css">'
+STYLESHEET = '<link rel="stylesheet" href="/rosaleda-propuestas/propuesta-dos/admin-access.css?v=2">'
 PROFILE_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" '
                 'fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">'
                 '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="9" r="3"/>'
@@ -61,6 +61,7 @@ for path in sorted(ROOT.rglob("*.html")):
         raise RuntimeError(f"Missing header language picker in {path}")
     if path in expected and edited.count('class="header-admin-link"') != 1:
         raise RuntimeError(f"Expected exactly one header administrative link in {path}")
+    edited = re.sub(r'<link rel="stylesheet" href="/rosaleda-propuestas/propuesta-dos/admin-access\.css(?:\?[^"]*)?">', STYLESHEET, edited)
     if STYLESHEET not in edited:
         if '</head>' not in edited:
             raise RuntimeError(f"Missing head in {path}")

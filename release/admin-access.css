@@ -3,7 +3,8 @@ body.rose-edition .language-options,
 body.rose-edition .language-options .language-label,
 body.rose-edition .language-options a,
 body.rose-edition .language-options .language-check,
-body.rose-edition .language-options .language-check::after {
+body.rose-edition .language-options .language-check::after,
+body.rose-edition :is(#language-header, #language-menu) a > span:not(.language-flag) {
   color: #6e443b !important;
 }
 body.rose-edition .language-options .language-label {
